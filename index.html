@@ -308,7 +308,7 @@ Ss<!DOCTYPE html>
 
   <script>
     // CLAVE MAESTRA DE LICENCIA (Cámbiala cuando quieras)
-    const VALID_LICENSE_KEY = "BDM-VIP-8492";
+    const codigosValidos = ["PRO-ABCD-1234", "PRO-EFGH-5678"];
 
     // Fecha actual
     document.getElementById('prev-date').textContent = new Date().toLocaleDateString();
@@ -518,7 +518,7 @@ Ss<!DOCTYPE html>
       const inputVal = document.getElementById('license-input').value.trim().toUpperCase();
       const errorMsg = document.getElementById('license-error');
 
-      if (inputVal === VALID_LICENSE_KEY) {
+      if (codigosValidos.includes(inputVal)) {
         localStorage.setItem('bdm_pro', 'true');
         errorMsg.classList.add('hidden');
         updateCreditsUI();
